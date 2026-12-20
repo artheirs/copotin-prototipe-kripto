@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copotin - Prototipe Enkripsi Data Pribadi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B1C1E'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='20' font-weight='bold' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<style>
+:root{--ink:#1B1C1E;--graphite:#5A5E65;--paper:#F6F5F1;--paper2:#EDEBE5;--line:#E3E0D8;--line2:#C9C4B8;--accent:#C2410C;--accent-h:#9A3409;--soft:#FBEDE5;--ok-bg:#E4F1E7;--ok:#1F5130;--bad-bg:#F9E3E0;--bad:#8E2A1C;--wait-bg:#FBF0DB;--wait:#7A4B00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding-top:12px;padding-bottom:12px}
+.logo{font-size:25px;font-weight:800;letter-spacing:-.5px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--graphite);font-weight:600;font-size:15px}
+nav a:hover{background:var(--paper2)}
+nav a[aria-current=page]{background:var(--soft);color:var(--accent-h)}
+main{padding:28px 0 48px}
+section{display:none}
+section.on{display:block}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.5px}
+h2{font-size:19px;margin:0 0 12px}
+p{margin:0 0 12px}
+.sub{color:var(--graphite);margin-bottom:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.part{padding:0;overflow:hidden}
+.part .ph{height:96px;background:var(--paper2);display:flex;align-items:center;justify-content:center;color:var(--graphite);font-size:15px}
+.part div.b{padding:14px 18px}
+.price{font-weight:800;font-size:19px}
+label{display:block;font-weight:600;font-size:15px;margin:0 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line2);border-radius:8px;background:#fff;margin-bottom:12px}
+button,.btn{font:inherit;font-weight:700;font-size:15px;padding:9px 16px;border-radius:8px;border:1px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.primary:hover{background:var(--accent-h)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--paper2)}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-bad{background:var(--bad-bg);color:var(--bad)}
+.b-wait{background:var(--wait-bg);color:var(--wait)}
+.note{border-radius:8px;padding:10px 14px;margin-top:12px;background:var(--paper2);font-size:15px}
+.item{border-top:1px solid var(--line);padding:12px 0}
+.item:first-of-type{border-top:0}
+.rec{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:14px}
+.rec h3{margin:0 0 8px;font-size:16px}
+code{font:14px/1.5 Consolas,monospace;word-break:break-all;background:var(--paper2);padding:2px 6px;border-radius:5px;display:inline-block;max-width:100%}
+dl{display:grid;grid-template-columns:190px 1fr;gap:6px 14px;margin:0 0 10px;font-size:15px}
+dt{color:var(--graphite)}
+dd{margin:0;min-width:0}
+footer{color:var(--graphite);font-size:14px;border-top:1px solid var(--line);padding:16px 0 28px}
+@media(max-width:560px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#beranda">Copotin</a>
+    <nav aria-label="Menu utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#masuk">Masuk</a>
+      <a href="#akun">Akun &amp; alamat</a>
+      <a href="#checkout">Checkout</a>
+      <a href="#penjual">Penjual</a>
+      <a href="#admin">Admin</a>
+      <a href="#data">Simulasi basis data</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="beranda">
+  <h1>Cari part bekas tanpa was-was.</h1>
+  <p class="sub">Nomor HP dan alamat Anda disimpan dalam keadaan terenkripsi.</p>
+  <div class="grid">
+    <article class="card part"><div class="ph">Foto barang</div><div class="b"><h2>Kaliper rem depan Vario 125</h2><p class="price">Rp 185.000</p><a class="btn" href="#checkout">Beli</a></div></article>
+    <article class="card part"><div class="ph">Foto barang</div><div class="b"><h2>Spion kanan Avanza 2015</h2><p class="price">Rp 240.000</p><a class="btn" href="#checkout">Beli</a></div></article>
+    <article class="card part"><div class="ph">Foto barang</div><div class="b"><h2>Velg racing ring 14</h2><p class="price">Rp 650.000</p><a class="btn" href="#checkout">Beli</a></div></article>
+  </div>
+</section>
+
+<section id="masuk">
+  <h1>Masuk atau daftar</h1>
+  <p class="sub">Kata sandi disimpan sebagai hash Argon2id, sehingga tidak dapat dibaca kembali.</p>
+  <div class="grid">
+    <form class="card" data-pesan="pesanMasuk">
+      <h2>Masuk</h2>
+      <label for="e1">Email</label><input id="e1" type="email" required>
+      <label for="s1">Kata sandi</label><input id="s1" type="password" required>
+      <button class="primary">Masuk</button>
+      <p class="note" id="pesanMasuk" hidden>Formulir ini belum tersambung ke server.</p>
+    </form>
+    <form class="card" data-pesan="pesanDaftar">
+      <h2>Daftar akun</h2>
+      <label for="n2">Nama</label><input id="n2" required>
+      <label for="e2">Email</label><input id="e2" type="email" required>
+      <label for="h2">Nomor HP</label><input id="h2" type="tel" required>
+      <label for="s2">Kata sandi</label><input id="s2" type="password" minlength="8" required>
+      <button class="primary">Daftar</button>
+      <p class="note" id="pesanDaftar" hidden>Formulir ini belum tersambung ke server.</p>
+    </form>
+  </div>
+</section>
+
+<section id="akun">
+  <h1>Akun &amp; alamat</h1>
+  <p class="sub">Alamat hanya ditampilkan utuh kepada Anda dan penjual pesanan Anda.</p>
+  <div class="grid">
+    <div class="card"><h2>Alamat tersimpan</h2><div id="daftarAlamat"></div></div>
+    <form class="card" id="formAlamat">
+      <h2>Tambah alamat</h2>
+      <label for="a-nama">Nama penerima</label><input id="a-nama" required maxlength="100">
+      <label for="a-hp">Nomor HP penerima</label><input id="a-hp" type="tel" required maxlength="20">
+      <label for="a-jalan">Alamat lengkap</label><textarea id="a-jalan" rows="3" required maxlength="255"></textarea>
+      <button class="primary">Simpan alamat</button>
+    </form>
+  </div>
+</section>
+
+<section id="checkout">
+  <h1>Checkout</h1>
+  <p class="sub">Kaliper rem depan Vario 125, Rp 185.000.</p>
+  <form class="card" id="formPesan">
+    <label for="pilihAlamat">Kirim ke</label><select id="pilihAlamat"></select>
+    <label for="bayar">Pembayaran</label><select id="bayar"><option>Bayar di tempat (COD)</option></select>
+    <button class="primary">Buat pesanan</button>
+    <p class="note" id="pesanOrder" hidden>Pesanan dibuat. Buka menu Penjual untuk melihatnya.</p>
+  </form>
+</section>
+
+<section id="penjual">
+  <h1>Halaman penjual</h1>
+  <p class="sub">Data penerima didekripsi hanya untuk penjual yang menerima pesanan.</p>
+  <div class="grid">
+    <div class="card"><h2>Pesanan masuk</h2><div id="daftarOrder"></div></div>
+    <form class="card" data-pesan="pesanVerif">
+      <h2>Verifikasi penjual</h2>
+      <label for="v-nama">Nama pemilik</label><input id="v-nama" required>
+      <label for="v-wa">Nomor WhatsApp toko</label><input id="v-wa" type="tel" required>
+      <label for="v-alamat">Alamat toko</label><textarea id="v-alamat" rows="2" required></textarea>
+      <button class="primary">Ajukan verifikasi</button>
+      <p class="note" id="pesanVerif" hidden>Formulir ini belum tersambung ke server.</p>
+    </form>
+  </div>
+</section>
+
+<section id="admin">
+  <h1>Halaman admin</h1>
+  <p class="sub">Admin memeriksa pengajuan penjual sebelum barang dapat tayang.</p>
+  <div class="card">
+    <h2>Pengajuan verifikasi</h2>
+    <div class="item">
+      <p><strong>Bengkel Contoh Jaya</strong> <span class="badge b-wait">menunggu</span></p>
+      <p id="adminData">memuat...</p>
+      <button id="kirimKode" type="button">Kirim kode lewat WhatsApp</button>
+      <p class="note" id="notifKode" hidden></p>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <h1>Simulasi basis data</h1>
+  <p class="sub">Isi yang dilihat orang yang berhasil menyalin basis data. Enkripsi berjalan di peramban dengan AES-256-GCM, memakai kunci sementara yang dibuat saat halaman dibuka. Semua data contoh fiktif.</p>
+  <div id="daftarBaris"></div>
+  <div class="row">
+    <button id="rusak" type="button">Ubah 1 karakter</button>
+    <button id="pindah" type="button">Pindahkan ke akun lain</button>
+    <button id="pulih" type="button">Kembalikan data</button>
+  </div>
+  <p class="note" id="hasilUji">Tombol di atas mengubah baris alamat pertama, lalu aplikasi mencoba membukanya.</p>
+</section>
+
+</main>
+
+<footer><div class="wrap">Prototipe antarmuka, Tugas 4 Kriptografi, tim Copotin. Backend belum tersambung.</div></footer>
+
+<script>
+"use strict";
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = u8 => btoa(String.fromCharCode(...u8));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const $ = s => document.querySelector(s);
+const el = (tag, teks, kelas) => { const e = document.createElement(tag); if (teks != null) e.textContent = teks; if (kelas) e.className = kelas; return e; };
+
+let kunci;
+const alamat = [];   // baris tabel addresses (yang disimpan hanya nilai terenkripsi)
+const order = [];    // baris tabel checkouts
+
+// AAD mengikat nilai ke tabel, kolom, dan pemiliknya.
+const aad = (tabel, kolom, pemilik) => enc.encode(`${tabel}|${kolom}|user:${pemilik}`);
+
+async function enkripsi(teks, ikatan) {
+  const nonce = crypto.getRandomValues(new Uint8Array(12));
+  const hasil = new Uint8Array(await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv: nonce, additionalData: ikatan, tagLength: 128 }, kunci, enc.encode(teks)));
+  const gabung = new Uint8Array(12 + hasil.length);
+  gabung.set(nonce); gabung.set(hasil, 12);
+  return "v1:" + b64(gabung);
+}
+
+async function dekripsi(simpan, ikatan) {
+  const g = unb64(simpan.slice(3));
+  const hasil = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: g.slice(0, 12), additionalData: ikatan, tagLength: 128 }, kunci, g.slice(12));
+  return dec.decode(hasil);
+}
+
+const KOLOM = ["recipient_name", "phone", "street"];
+
+async function tambahAlamat(pemilik, nilai) {
+  const baris = { pemilik };
+  for (const k of KOLOM) baris[k] = await enkripsi(nilai[k], aad("addresses", k, pemilik));
+  alamat.push(baris);
+}
+
+async function buka(baris, tabel, kolom) {
+  const hasil = {};
+  for (const k of kolom) hasil[k] = await dekripsi(baris[k], aad(tabel, k, baris.pemilik));
+  return hasil;
+}
+
+async function buatOrder(baris) {
+  const a = await buka(baris, "addresses", KOLOM);
+  const o = { pemilik: baris.pemilik };
+  o.recipient_name = await enkripsi(a.recipient_name, aad("checkouts", "recipient_name", o.pemilik));
+  o.recipient_phone = await enkripsi(a.phone, aad("checkouts", "recipient_phone", o.pemilik));
+  o.shipping_address = await enkripsi(a.street, aad("checkouts", "shipping_address", o.pemilik));
+  order.push(o);
+}
+
+let waToko;
+async function gambar() {
+  const daftar = $("#daftarAlamat"), pilih = $("#pilihAlamat");
+  daftar.replaceChildren(); pilih.replaceChildren();
+  for (const [i, baris] of alamat.entries()) {
+    const d = el("div", null, "item");
+    try {
+      const a = await buka(baris, "addresses", KOLOM);
+      d.append(el("strong", a.recipient_name), el("div", a.phone), el("div", a.street));
+      const o = el("option", `${a.recipient_name}, ${a.street}`); o.value = i; pilih.append(o);
+    } catch {
+      d.append(el("span", "Data alamat rusak dan tidak dapat dibuka.", "badge b-bad"));
+    }
+    daftar.append(d);
+  }
+
+  const wadahOrder = $("#daftarOrder");
+  wadahOrder.replaceChildren();
+  if (!order.length) wadahOrder.append(el("p", "Belum ada pesanan."));
+  for (const o of order) {
+    const d = el("div", null, "item");
+    const a = await buka(o, "checkouts", ["recipient_name", "recipient_phone", "shipping_address"]);
+    d.append(el("strong", a.recipient_name), el("div", a.recipient_phone), el("div", a.shipping_address));
+    wadahOrder.append(d);
+  }
+
+  const wa = await dekripsi(waToko, aad("stores", "whatsapp", 20));
+  $("#adminData").textContent = `Nomor WhatsApp: ${wa}`;
+
+  const wadah = $("#daftarBaris");
+  wadah.replaceChildren();
+  const blok = (judul, pasangan) => {
+    const k = el("div", null, "rec"), dl = el("dl");
+    k.append(el("h3", judul));
+    for (const [n, v] of pasangan) { const dd = el("dd"); dd.append(el("code", v)); dl.append(el("dt", n), dd); }
+    k.append(dl); wadah.append(k);
+  };
+  alamat.forEach((b, i) => blok(`addresses, baris ${i + 1}, user_id ${b.pemilik}`, KOLOM.map(k => [k, b[k]])));
+  order.forEach((o, i) => blok(`checkouts, baris ${i + 1}, buyer_id ${o.pemilik}`,
+    ["recipient_name", "recipient_phone", "shipping_address"].map(k => [k, o[k]])));
+  blok("stores, user_id 20", [["whatsapp", waToko]]);
+  blok("users, password (contoh format)", [["password", "$argon2id$v=19$m=65536,t=4,p=1$..."]]);
+}
+
+let cadangan = null;
+async function ujiBaris(judul) {
+  try {
+    await buka(alamat[0], "addresses", KOLOM);
+    $("#hasilUji").textContent = `${judul}: data dapat dibuka.`;
+    $("#hasilUji").className = "note b-ok";
+  } catch {
+    $("#hasilUji").textContent = `${judul}: aplikasi menolak membuka data karena tag GCM tidak cocok.`;
+    $("#hasilUji").className = "note b-bad";
+  }
+}
+
+$("#rusak").onclick = async () => {
+  cadangan ??= { ...alamat[0] };
+  const g = unb64(alamat[0].phone.slice(3));
+  g[14] ^= 1;
+  alamat[0].phone = "v1:" + b64(g);
+  await gambar(); await ujiBaris("Satu karakter diubah");
+};
+$("#pindah").onclick = async () => {
+  cadangan ??= { ...alamat[0] };
+  alamat[0].pemilik = 99;
+  await gambar(); await ujiBaris("Baris dipindah ke user_id 99");
+};
+$("#pulih").onclick = async () => {
+  if (cadangan) { alamat[0] = cadangan; cadangan = null; }
+  await gambar(); await ujiBaris("Data dikembalikan");
+};
+
+$("#formAlamat").onsubmit = async e => {
+  e.preventDefault();
+  await tambahAlamat(7, { recipient_name: $("#a-nama").value, phone: $("#a-hp").value, street: $("#a-jalan").value });
+  e.target.reset(); await gambar();
+};
+$("#formPesan").onsubmit = async e => {
+  e.preventDefault();
+  const baris = alamat[$("#pilihAlamat").value];
+  if (!baris) return;
+  await buatOrder(baris); $("#pesanOrder").hidden = false; await gambar();
+};
+document.querySelectorAll("form[data-pesan]").forEach(f => f.onsubmit = e => {
+  e.preventDefault(); document.getElementById(f.dataset.pesan).hidden = false;
+});
+$("#kirimKode").onclick = async () => {
+  const wa = await dekripsi(waToko, aad("stores", "whatsapp", 20));
+  const n = $("#notifKode");
+  n.textContent = `Notifikasi yang disimpan: "Cek WhatsApp ${wa.slice(0, 4)}****${wa.slice(-3)}, lalu masukkan kodenya."`;
+  n.hidden = false;
+};
+
+function halaman() {
+  const id = document.getElementById(location.hash.slice(1)) ? location.hash.slice(1) : "beranda";
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id));
+  document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", false));
+  const aktif = document.querySelector(`nav a[href="#${id}"]`);
+  if (aktif) aktif.setAttribute("aria-current", "page");
+  window.scrollTo(0, 0);
+}
+
+(async () => {
+  addEventListener("hashchange", halaman); halaman();
+  if (!crypto.subtle) { $("#hasilUji").textContent = "Peramban ini tidak menyediakan WebCrypto. Buka lewat HTTPS atau berkas lokal."; return; }
+  kunci = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  await tambahAlamat(7, { recipient_name: "Budi Santoso", phone: "081234567890", street: "Jalan Contoh Nomor 10, Semarang" });
+  waToko = await enkripsi("081298765432", aad("stores", "whatsapp", 20));
+  await gambar();
+})();
+</script>
+</body>
+</html>
